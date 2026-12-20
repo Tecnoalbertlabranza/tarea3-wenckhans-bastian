@@ -1,0 +1,19 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/jvm.config
+
+# IDEs & OS
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+
+# SonarQube & logs
+.scannerwork/
+*.log

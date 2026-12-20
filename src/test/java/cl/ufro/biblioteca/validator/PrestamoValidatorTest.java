@@ -4,6 +4,9 @@ import cl.ufro.biblioteca.model.ErrorCampo;
 import cl.ufro.biblioteca.model.ResultadoValidacion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -23,27 +26,14 @@ class PrestamoValidatorTest {
 
     // --- Validación de estructura de la cadena ---
 
-    @Test
-    void deberiaFallarCuandoCadenaEsNula() {
-        ResultadoValidacion resultado = validator.validar(null);
-
-        assertFalse(resultado.valido());
-        assertEquals(List.of(new ErrorCampo("cadena", "La cadena debe contener exactamente 5 campos")),
-                resultado.errores());
-    }
-
-    @Test
-    void deberiaFallarCuandoCadenaTieneMenosDeCincoCampos() {
-        ResultadoValidacion resultado = validator.validar("INF-0042,20.345.678-6,estudiante,2026-11-10");
-
-        assertFalse(resultado.valido());
-        assertEquals(List.of(new ErrorCampo("cadena", "La cadena debe contener exactamente 5 campos")),
-                resultado.errores());
-    }
-
-    @Test
-    void deberiaFallarCuandoCadenaTieneMasDeCincoCampos() {
-        ResultadoValidacion resultado = validator.validar("INF-0042,20.345.678-6,estudiante,2026-11-10,2026-11-17,extra");
+    @ParameterizedTest
+    @NullSource
+    @ValueSource(strings = {
+            "INF-0042,20.345.678-6,estudiante,2026-11-10",
+            "INF-0042,20.345.678-6,estudiante,2026-11-10,2026-11-17,extra"
+    })
+    void deberiaFallarCuandoCadenaNoTieneCincoCampos(String cadena) {
+        ResultadoValidacion resultado = validator.validar(cadena);
 
         assertFalse(resultado.valido());
         assertEquals(List.of(new ErrorCampo("cadena", "La cadena debe contener exactamente 5 campos")),

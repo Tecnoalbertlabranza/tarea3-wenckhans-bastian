@@ -151,7 +151,8 @@ public class PrestamoValidator {
                 throw new IllegalStateException("No se encontró el archivo libros.csv en resources");
             }
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-                if (reader.readLine() == null) {
+                String encabezado = reader.readLine();
+                if (encabezado == null || encabezado.isBlank()) {
                     return Set.of();
                 }
                 String linea;
